@@ -10,13 +10,17 @@ public class ServerApp extends Application {
     @Override
     public void start(Stage stage) throws Exception {
         var url = ServerApp.class.getResource("/edu/uic/cs342/server/server.fxml");
-        Parent root = FXMLLoader.load(url);
+        FXMLLoader loader = new FXMLLoader(url);
+        Parent root = loader.load();
+        ServerController controller = loader.getController();
         var scene = new Scene(root, 760, 520);
         scene.getStylesheets().add(
             ServerApp.class.getResource("/edu/uic/cs342/server/server.css").toExternalForm()
         );
         stage.setTitle("CS 342 — Three Card Poker Server");
         stage.setScene(scene);
+        // Close the server socket and all client connections when the window closes.
+        stage.setOnCloseRequest(e -> controller.shutdown());
         stage.show();
     }
 

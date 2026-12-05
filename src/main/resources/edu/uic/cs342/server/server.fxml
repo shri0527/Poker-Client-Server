@@ -9,8 +9,8 @@
       <HBox spacing="10" alignment="CENTER_LEFT">
         <Label text="Port:"/>
         <TextField fx:id="portField" text="5555" prefWidth="90"/>
-        <Button text="Start Server" onAction="#handleStartServer"/>
-        <Button text="Stop Server" onAction="#handleStopServer"/>
+        <Button fx:id="startButton" text="Start Server" onAction="#handleStartServer"/>
+        <Button fx:id="stopButton" text="Stop Server" onAction="#handleStopServer"/>
         <Label fx:id="statusLabel" text="Stopped"/>
       </HBox>
       <Label fx:id="clientCountLabel" text="Connected clients: 0"/>
