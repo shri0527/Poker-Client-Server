@@ -1,19 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
-<VBox xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="edu.uic.cs342.client.ClientController"
-      alignment="CENTER" spacing="14" styleClass="screen">
-  <Label text="Three Card Poker" styleClass="title"/>
-  <Label text="Connect to a game server" styleClass="subtitle"/>
-  <GridPane hgap="10" vgap="10" maxWidth="390">
-    <Label text="Server host:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-    <TextField fx:id="hostField" text="localhost" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
-    <Label text="Port:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-    <TextField fx:id="portField" text="5555" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
-    <Label text="Player name:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-    <TextField fx:id="playerNameField" promptText="Enter your name" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
-  </GridPane>
-  <Button text="Connect" onAction="#handleConnect" styleClass="primary-button"/>
-  <Label fx:id="statusLabel" text="Not connected"/>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="edu.uic.cs342.client.ConnectionController"
+      styleClass="panel" alignment="TOP_CENTER" spacing="10">
+    <padding><Insets top="14" right="18" bottom="14" left="18"/></padding>
+
+    <Label text="Connect to a server" styleClass="screen-title"/>
+    <Label fx:id="statusLabel" text="Status: Not connected" styleClass="menu-title"/>
+
+    <VBox alignment="CENTER_LEFT" spacing="6" maxWidth="760" VBox.vgrow="ALWAYS" styleClass="form-grid">
+        <padding><Insets top="14" right="0" bottom="0" left="0"/></padding>
+        <Label text="Server host" styleClass="field-label"/>
+        <TextField fx:id="hostField" text="localhost" promptText="localhost or IP address"/>
+        <Label text="Server port" styleClass="field-label"/>
+        <TextField fx:id="portField" text="5555" promptText="1 - 65535"/>
+        <Label text="Player name" styleClass="field-label"/>
+        <TextField fx:id="playerNameField" promptText="up to 20 characters"/>
+    </VBox>
+
+    <Button fx:id="connectButton" text="Connect" onAction="#handleConnect" defaultButton="true"
+            styleClass="pill-button, action-button"/>
+    <Label fx:id="errorLabel" styleClass="status-bar" wrapText="true" maxWidth="Infinity" alignment="CENTER"
+           text="Enter the server address and your name, then press Connect."/>
 </VBox>

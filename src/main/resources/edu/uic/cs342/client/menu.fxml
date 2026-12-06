@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import edu.uic.cs342.client.DotPattern?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane fx:id="root" xmlns:fx="http://javafx.com/fxml" fx:controller="edu.uic.cs342.client.MenuController">
+    <HBox fx:id="panel" styleClass="panel" alignment="CENTER" spacing="40">
+        <padding><Insets top="32" right="56" bottom="32" left="56"/></padding>
+
+        <VBox spacing="16" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
+            <VBox fx:id="titleBox" alignment="TOP_LEFT" maxWidth="-Infinity">
+                <Label fx:id="titleLine1" text="Three Card" styleClass="hero-title"/>
+                <Label fx:id="titleLine2" text="Poker" styleClass="hero-title"/>
+            </VBox>
+            <Label fx:id="subtitle"
+                   text="Connect to a server, place your bets, then Play or Fold against the dealer."
+                   styleClass="hero-subtitle" wrapText="true"/>
+            <VBox fx:id="menuBox" spacing="12" alignment="CENTER_LEFT">
+                <padding><Insets top="12" right="0" bottom="0" left="0"/></padding>
+                <Button fx:id="startButton" text="Start Game"
+                        styleClass="pill-button, menu-button, primary-button" onAction="#handleStart"/>
+                <Button fx:id="menuRulesButton" text="Rules" styleClass="pill-button, menu-button" onAction="#handleRules"/>
+                <Button fx:id="menuQuitButton" text="Quit" styleClass="pill-button, menu-button" onAction="#handleQuit"/>
+            </VBox>
+        </VBox>
+
+        <StackPane fx:id="cardsPane" minWidth="320" prefWidth="320" focusTraversable="false">
+            <StackPane styleClass="card, card-back" minWidth="130" prefWidth="130" maxWidth="130"
+                       minHeight="182" prefHeight="182" maxHeight="182" rotate="-14" translateX="-70">
+                <DotPattern/>
+            </StackPane>
+            <StackPane styleClass="card, card-back" minWidth="130" prefWidth="130" maxWidth="130"
+                       minHeight="182" prefHeight="182" maxHeight="182" rotate="14" translateX="70">
+                <DotPattern/>
+            </StackPane>
+            <StackPane styleClass="card, card-back" minWidth="130" prefWidth="130" maxWidth="130"
+                       minHeight="182" prefHeight="182" maxHeight="182" translateY="-10">
+                <DotPattern/>
+            </StackPane>
+        </StackPane>
+    </HBox>
+
+    <!-- Loading bar and tips. Shown only during the first-launch intro, then faded out. -->
+    <VBox fx:id="loadingBox" alignment="CENTER" spacing="14" maxWidth="620" maxHeight="-Infinity"
+          mouseTransparent="true" visible="false" StackPane.alignment="BOTTOM_CENTER">
+        <StackPane.margin><Insets bottom="90"/></StackPane.margin>
+        <ProgressBar fx:id="progress" progress="0" maxWidth="Infinity" prefHeight="22"/>
+        <Label fx:id="tipLabel" styleClass="hero-subtitle" wrapText="true" textAlignment="CENTER"/>
+    </VBox>
+</StackPane>

@@ -1,6 +1,578 @@
-.root { -fx-font-family: "Arial"; -fx-background-color: #f4f6f8; }
-.screen { -fx-padding: 28; }
-.title { -fx-font-size: 25px; -fx-font-weight: bold; -fx-text-fill: #17365d; }
-.subtitle { -fx-font-size: 14px; -fx-text-fill: #5b6573; }
-.primary-button { -fx-background-color: #0077c8; -fx-text-fill: white; -fx-font-weight: bold; }
-.button { -fx-cursor: hand; }
+/*
+ * Shared layout and styling for every screen. All colors come from the -c-* names defined in the
+ * theme files (theme-classic.css / theme-dark.css), so switching themes only swaps those values.
+ */
+
+.root {
+    -fx-font-family: "Georgia", "Baskerville", "Times New Roman", serif;
+    -fx-font-size: 15px;
+}
+
+.screen {
+    -fx-background-color: -c-bg;
+}
+
+.label {
+    -fx-text-fill: -c-panel-text;
+}
+
+/* ---------- Panels and headings ---------- */
+
+.panel {
+    -fx-background-color: -c-panel;
+    -fx-background-radius: 28;
+}
+
+.app-title {
+    -fx-font-size: 30px;
+    -fx-text-fill: -c-ink;
+}
+
+.hero-title {
+    -fx-font-size: 68px;
+    -fx-text-fill: -c-panel-text;
+}
+
+.hero-subtitle {
+    -fx-font-size: 20px;
+    -fx-text-fill: -c-panel-text;
+}
+
+.screen-title {
+    -fx-font-size: 30px;
+    -fx-text-fill: -c-panel-text;
+}
+
+.section-title {
+    -fx-font-size: 20px;
+    -fx-text-fill: -c-panel-text;
+}
+
+.status-message {
+    -fx-font-size: 17px;
+    -fx-text-fill: -c-ink;
+    -fx-padding: 4 4 4 4;
+}
+
+.header-bar .check-box {
+    -fx-text-fill: -c-ink;
+    -fx-font-size: 14px;
+}
+
+.header-bar .check-box .label {
+    -fx-text-fill: -c-ink;
+}
+
+.check-box .box {
+    -fx-background-color: -c-field;
+    -fx-background-radius: 4;
+    -fx-border-color: -c-ink;
+    -fx-border-radius: 4;
+}
+
+.check-box:selected .mark {
+    -fx-background-color: -c-field-text;
+}
+
+.check-box:focused .box {
+    -fx-border-color: -c-focus;
+    -fx-border-width: 3;
+}
+
+.check-box {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+/* ---------- Buttons ---------- */
+
+.pill-button {
+    -fx-background-color: -c-button;
+    -fx-background-insets: 0;
+    -fx-background-radius: 999;
+    -fx-text-fill: -c-button-text;
+    -fx-font-size: 16px;
+    -fx-padding: 8 22 8 22;
+    -fx-border-color: transparent;
+    -fx-border-width: 3;
+    -fx-border-radius: 999;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.pill-button:hover {
+    -fx-background-color: derive(-c-button, -10%);
+}
+
+.pill-button:focused {
+    -fx-border-color: -c-focus;
+}
+
+.pill-button:disabled {
+    -fx-opacity: 0.45;
+    -fx-cursor: default;
+}
+
+.primary-button {
+    -fx-background-color: -c-primary;
+    -fx-text-fill: -c-primary-text;
+}
+
+.primary-button:hover {
+    -fx-background-color: derive(-c-primary, 18%);
+}
+
+.menu-button {
+    -fx-font-size: 22px;
+    -fx-padding: 10 36 10 36;
+    -fx-min-width: 220;
+}
+
+.action-button {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-min-width: 170;
+}
+
+/* ---------- Phase tracker ---------- */
+
+.phase-bar {
+    -fx-background-radius: 6;
+    -fx-background-color: -c-bar-upcoming;
+}
+
+.phase-bar-done {
+    -fx-background-color: -c-bar-done;
+}
+
+.phase-bar-current {
+    -fx-background-color: -c-accent;
+    -fx-border-color: -c-panel-text;
+    -fx-border-width: 2;
+    -fx-border-radius: 6;
+}
+
+.phase-label {
+    -fx-font-size: 14px;
+}
+
+.phase-label-current {
+    -fx-font-weight: bold;
+}
+
+/* ---------- Cards ---------- */
+
+.card {
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+}
+
+.card-empty {
+    -fx-background-color: transparent;
+    -fx-border-color: -c-card-slot;
+    -fx-border-width: 2;
+    -fx-border-style: dashed;
+}
+
+.card-back {
+    -fx-background-color: -c-card-back;
+    -fx-border-color: -c-card-border;
+    -fx-border-width: 2;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.35), 6, 0, 0, 2);
+}
+
+.dot {
+    -fx-fill: -c-card-back-line;
+}
+
+.card-face {
+    -fx-background-color: -c-card-face;
+    -fx-border-color: -c-card-border;
+    -fx-border-width: 2;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.30), 6, 0, 0, 2);
+}
+
+.card-rank {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -c-card-ink;
+}
+
+.card-suit {
+    -fx-font-size: 36px;
+    -fx-text-fill: -c-card-ink;
+}
+
+.card-red .card-rank,
+.card-red .card-suit {
+    -fx-text-fill: -c-card-red;
+}
+
+.card-large .card-rank {
+    -fx-font-size: 30px;
+}
+
+.card-large .card-suit {
+    -fx-font-size: 46px;
+}
+
+/* ---------- Players and wagers ---------- */
+
+.player-name {
+    -fx-font-size: 26px;
+}
+
+.hand-type {
+    -fx-font-size: 17px;
+    -fx-font-style: italic;
+}
+
+.decision-label {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.pill {
+    -fx-background-color: -c-pill;
+    -fx-background-radius: 22;
+    -fx-text-fill: -c-pill-text;
+    -fx-padding: 7 16 7 16;
+    -fx-font-size: 15px;
+}
+
+.bet-box {
+    -fx-background-color: -c-pill;
+    -fx-background-radius: 20;
+    -fx-padding: 8 12 8 12;
+}
+
+.bet-box .label {
+    -fx-text-fill: -c-pill-text;
+}
+
+.field-caption {
+    -fx-font-size: 14px;
+}
+
+.text-field {
+    -fx-background-color: -c-field;
+    -fx-background-insets: 0;
+    -fx-background-radius: 14;
+    -fx-text-fill: -c-field-text;
+    -fx-prompt-text-fill: derive(-c-field-text, 80%);
+    -fx-font-size: 18px;
+    -fx-border-color: transparent;
+    -fx-border-width: 3;
+    -fx-border-radius: 14;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.text-field:focused {
+    -fx-border-color: -c-focus;
+}
+
+.text-field:disabled {
+    -fx-opacity: 0.6;
+}
+
+.separator .line {
+    -fx-border-color: -c-panel-text;
+    -fx-border-width: 0 0 0 0;
+    -fx-background-color: -c-panel-text;
+    -fx-padding: 0.5;
+}
+
+/* ---------- Results ---------- */
+
+.badge {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-padding: 4 14 4 14;
+    -fx-background-radius: 16;
+}
+
+.badge-win {
+    -fx-background-color: -c-accent;
+    -fx-text-fill: -c-accent-text;
+}
+
+.badge-loss {
+    -fx-background-color: -c-danger;
+    -fx-text-fill: -c-danger-text;
+}
+
+.badge-neutral {
+    -fx-background-color: -c-pill;
+    -fx-text-fill: -c-pill-text;
+}
+
+.hand-chip {
+    -fx-background-color: -c-field;
+    -fx-text-fill: -c-field-text;
+    -fx-background-radius: 14;
+    -fx-padding: 8 16 8 16;
+    -fx-font-style: normal;
+}
+
+.result-value {
+    -fx-font-size: 16px;
+}
+
+.result-strong {
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+}
+
+.summary-text {
+    -fx-font-size: 15px;
+}
+
+/* ---------- Invalid wager message ---------- */
+
+.modal-backdrop {
+    -fx-background-color: rgba(0, 0, 0, 0.55);
+}
+
+.modal-card {
+    -fx-background-color: -c-danger;
+    -fx-background-radius: 14;
+    -fx-padding: 28 44 28 44;
+}
+
+.modal-icon {
+    -fx-font-size: 64px;
+    -fx-text-fill: -c-danger-text;
+}
+
+.modal-title {
+    -fx-font-size: 40px;
+    -fx-text-fill: -c-danger-text;
+}
+
+.confirm-title {
+    -fx-font-size: 30px;
+}
+
+.modal-button-secondary,
+.modal-button-secondary:focused {
+    -fx-background-color: transparent;
+    -fx-text-fill: -c-danger-text;
+    -fx-border-color: -c-danger-text;
+    -fx-font-size: 20px;
+}
+
+.modal-button-secondary:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.18);
+}
+
+.modal-button-secondary:focused {
+    -fx-border-color: -c-focus;
+}
+
+/* Calm "are you sure?" popup (used for Fold): theme panel colors instead of warning red */
+.modal-card-neutral {
+    -fx-background-color: -c-panel;
+    -fx-border-color: -c-panel-text;
+    -fx-border-width: 2;
+    -fx-border-radius: 14;
+}
+
+.modal-card-neutral .modal-icon,
+.modal-card-neutral .modal-title,
+.modal-card-neutral .modal-text {
+    -fx-text-fill: -c-panel-text;
+}
+
+.modal-card-neutral .modal-button,
+.modal-card-neutral .modal-button:focused {
+    -fx-background-color: transparent;
+    -fx-text-fill: -c-panel-text;
+    -fx-border-color: -c-panel-text;
+}
+
+.modal-card-neutral .modal-button:hover {
+    -fx-background-color: rgba(0, 0, 0, 0.12);
+}
+
+.modal-card-neutral .modal-button-secondary,
+.modal-card-neutral .modal-button-secondary:focused {
+    -fx-background-color: -c-button;
+    -fx-text-fill: -c-button-text;
+    -fx-border-color: transparent;
+}
+
+.modal-card-neutral .modal-button-secondary:hover {
+    -fx-background-color: derive(-c-button, -10%);
+}
+
+.modal-card-neutral .modal-button:focused,
+.modal-card-neutral .modal-button-secondary:focused {
+    -fx-border-color: -c-focus;
+}
+
+.modal-text {
+    -fx-font-size: 18px;
+    -fx-text-fill: -c-danger-text;
+    -fx-text-alignment: center;
+}
+
+.modal-button {
+    -fx-background-color: -c-danger-text;
+    -fx-text-fill: -c-danger;
+    -fx-font-size: 20px;
+}
+
+.modal-button:hover {
+    -fx-background-color: derive(-c-danger-text, -12%);
+}
+
+.modal-button:focused {
+    -fx-border-color: -c-focus;
+}
+
+/* ---------- Rules ---------- */
+
+.rules-scroll,
+.rules-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.rules-scroll {
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.rules-content {
+    -fx-background-color: transparent;
+}
+
+.rules-heading {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-padding: 10 0 0 0;
+}
+
+.rules-text {
+    -fx-font-size: 16px;
+}
+
+.rules-table-head {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+/* ---------- Confirmation dialogs ---------- */
+
+.dialog-pane {
+    -fx-background-color: -c-panel;
+}
+
+.dialog-pane .content.label {
+    -fx-text-fill: -c-panel-text;
+    -fx-font-size: 16px;
+}
+
+.dialog-pane .button,
+.dialog-pane .button:focused {
+    -fx-background-color: -c-button;
+    -fx-background-insets: 0;
+    -fx-background-radius: 999;
+    -fx-text-fill: -c-button-text;
+    -fx-padding: 6 20 6 20;
+    -fx-border-color: transparent;
+    -fx-border-width: 3;
+    -fx-border-radius: 999;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.dialog-pane .button:focused {
+    -fx-border-color: -c-focus;
+}
+
+/* ---------- Decoration ---------- */
+
+.edge-triangle {
+    -fx-fill: -c-pill;
+}
+
+/* ---------- Loading bar ---------- */
+
+.progress-bar > .track {
+    -fx-background-color: -c-button;
+    -fx-background-insets: 0;
+    -fx-background-radius: 999;
+}
+
+.progress-bar > .bar {
+    -fx-background-color: -c-field;
+    -fx-background-insets: 4;
+    -fx-background-radius: 999;
+    -fx-padding: 0.3em;
+}
+
+/* ---------- Best Play hint ---------- */
+
+.best-tag {
+    -fx-background-color: -c-accent;
+    -fx-text-fill: -c-accent-text;
+    -fx-background-radius: 10;
+    -fx-padding: 2 10 2 10;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+/* ---------- Networked client additions (not in Project 2) ---------- */
+
+.conn-pill {
+    -fx-background-radius: 20;
+    -fx-padding: 6 16 6 16;
+    -fx-font-size: 15px;
+    -fx-text-fill: white;
+}
+.conn-pill-ok { -fx-background-color: -c-ok; }
+.conn-pill-lost { -fx-background-color: -c-danger; }
+.conn-pill-off { -fx-background-color: -c-off; }
+.conn-pill-ok, .conn-pill-lost, .conn-pill-off { -fx-text-fill: white; }
+
+.status-bar {
+    -fx-background-color: -c-field;
+    -fx-background-radius: 20;
+    -fx-text-fill: -c-field-text;
+    -fx-padding: 8 18 8 18;
+    -fx-font-size: 15px;
+}
+.status-bar-error {
+    -fx-background-color: -c-danger;
+}
+.status-bar-error, .status-bar-error.label { -fx-text-fill: -c-danger-text; }
+
+.field-error {
+    -fx-border-color: -c-danger;
+}
+
+.earnings-pill {
+    -fx-background-color: -c-pill;
+    -fx-background-radius: 22;
+    -fx-padding: 6 18 6 18;
+}
+.earnings-pill .label { -fx-text-fill: -c-pill-text; }
+
+.field-label { -fx-font-size: 16px; }
+.form-grid .label { -fx-text-fill: -c-panel-text; }
+
+.menu-title { -fx-font-size: 20px; }
+.small-text { -fx-font-size: 13px; }
+
+.phase-tracker { -fx-padding: 0 0 4 0; }
+
+.bet-box .value-pill {
+    -fx-background-color: -c-field;
+    -fx-text-fill: -c-field-text;
+    -fx-background-radius: 14;
+    -fx-padding: 2 14 2 14;
+    -fx-min-width: 90;
+    -fx-alignment: center;
+}

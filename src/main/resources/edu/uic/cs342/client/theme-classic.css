@@ -1,0 +1,34 @@
+/*
+ * Classic theme: colors only (cream, light blue, brown), matching the Part 1 wireframes.
+ * base.css reads these names; theme-dark.css defines the same names with different values.
+ */
+.root {
+    -c-bg: #f4f1e8;               /* window background */
+    -c-ink: #3b2220;              /* text on the window background */
+    -c-panel: #afd1ec;            /* main rounded panel */
+    -c-panel-text: #3b2220;       /* text on the panel */
+    -c-button: #7aa3c6;
+    -c-button-text: #231311;
+    -c-pill: #3b2220;             /* dark info pills and bet boxes */
+    -c-pill-text: #f4f1e8;
+    -c-field: #f4f1e8;
+    -c-field-text: #231311;
+    -c-card-face: #fffdf7;
+    -c-card-ink: #2a1f1c;
+    -c-card-red: #b3121a;
+    -c-card-border: #3b2220;
+    -c-card-back: #66463a;
+    -c-card-back-line: #7aa3c6;
+    -c-card-slot: #66463a;        /* outline of empty card slots */
+    -c-accent: #fff3b0;           /* current step, win badge */
+    -c-accent-text: #3b2220;
+    -c-danger: #6b1313;           /* errors, losses */
+    -c-danger-text: #f4f1e8;
+    -c-bar-upcoming: #f4f1e8;
+    -c-bar-done: #3b2220;
+    -c-focus: #1d4ed8;            /* keyboard focus ring */
+    -c-primary: #3b2220;
+    -c-primary-text: #f4f1e8;
+    -c-ok: #4a5a2c;               /* connected pill (networked client) */
+    -c-off: #7f7a76;              /* not connected pill (networked client) */
+}

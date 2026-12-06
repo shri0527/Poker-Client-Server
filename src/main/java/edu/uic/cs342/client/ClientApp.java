@@ -1,31 +1,28 @@
 package edu.uic.cs342.client;
 
 import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
+import javafx.application.Platform;
 import javafx.stage.Stage;
 
+/** JavaFX client entry point. */
 public class ClientApp extends Application {
-    private static Stage primaryStage;
+
+    private GameClient client;
 
     @Override
-    public void start(Stage stage) throws Exception {
-        primaryStage = stage;
-        showScreen("connection.fxml", "Three Card Poker — Connect");
-        stage.show();
+    public void start(Stage stage) {
+        // The real network client; tests build their own GameClient with a fake NetworkClient.
+        client = new GameClient(new TcpClient(), Platform::runLater);
+        ScreenNavigator nav = new ScreenNavigator(stage, client);
+        nav.enableIntro();
+        nav.start();
     }
 
-    public static void showScreen(String resource, String title) throws Exception {
-        Parent root = FXMLLoader.load(
-            ClientApp.class.getResource("/edu/uic/cs342/client/" + resource)
-        );
-        Scene scene = new Scene(root, 760, 540);
-        scene.getStylesheets().add(
-            ClientApp.class.getResource("/edu/uic/cs342/client/client.css").toExternalForm()
-        );
-        primaryStage.setTitle(title);
-        primaryStage.setScene(scene);
+    @Override
+    public void stop() {
+        if (client != null && client.isOnline()) {
+            client.disconnect();   // sends QUIT so the server removes this player immediately
+        }
     }
 
     public static void main(String[] args) {

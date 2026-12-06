@@ -1,20 +1,85 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
-<VBox xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="edu.uic.cs342.client.ClientController"
-      alignment="CENTER" spacing="16" styleClass="screen">
-  <Label text="Three Card Poker — Game" styleClass="title"/>
-  <Label text="Connection status and current game state"/>
-  <HBox alignment="CENTER" spacing="12">
-    <Label text="Ante:"/><TextField promptText="5–25" prefWidth="90"/>
-    <Label text="Pair Plus:"/><TextField promptText="Optional" prefWidth="100"/>
-  </HBox>
-  <Label text="Player cards will be displayed here"/>
-  <HBox spacing="12">
-    <Button text="Play" onAction="#handlePlay"/>
-    <Button text="Fold" onAction="#handleFold"/>
-    <Button text="View Results" onAction="#showResultsScreen"/>
-  </HBox>
-  <Button text="Back to Connection" onAction="#showConnectionScreen"/>
+<?import edu.uic.cs342.client.PhaseTracker?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="edu.uic.cs342.client.GameController"
+      styleClass="panel" spacing="8">
+    <padding><Insets top="14" right="18" bottom="14" left="18"/></padding>
+
+    <PhaseTracker fx:id="tracker"/>
+
+    <BorderPane>
+        <left><Region prefWidth="200" minWidth="200"/></left>
+        <center>
+            <VBox alignment="CENTER" spacing="6">
+                <HBox fx:id="dealerCards" alignment="CENTER" spacing="14"/>
+                <Label text="Dealer's Hand" styleClass="section-title"/>
+            </VBox>
+        </center>
+        <right>
+            <VBox alignment="BOTTOM_RIGHT" prefWidth="200" minWidth="200">
+                <VBox styleClass="earnings-pill" alignment="CENTER">
+                    <Label text="Cumulative Earnings" styleClass="small-text"/>
+                    <Label fx:id="winningsLabel" text="0" styleClass="result-strong"/>
+                </VBox>
+            </VBox>
+        </right>
+    </BorderPane>
+
+    <Separator/>
+
+    <HBox spacing="14" alignment="CENTER_LEFT">
+        <Label fx:id="playerLabel" text="Player" styleClass="player-name"/>
+        <Label fx:id="phaseLabel" styleClass="hand-type"/>
+        <Label fx:id="playerWinningsLabel" text="Winnings: $0" styleClass="pill"/>
+    </HBox>
+
+    <!-- Bet boxes on the left, cards centered on the panel, Play/Fold on the right (equal side widths). -->
+    <BorderPane VBox.vgrow="ALWAYS">
+        <left>
+            <VBox spacing="14" alignment="CENTER_LEFT" prefWidth="280" minWidth="280">
+                <padding><Insets left="60"/></padding>
+                <VBox styleClass="bet-box" spacing="3">
+                    <Label text="Ante ($5-$25)" styleClass="field-caption"/>
+                    <TextField fx:id="anteField" promptText="Enter amount" prefWidth="130"/>
+                </VBox>
+                <VBox styleClass="bet-box" spacing="3">
+                    <Label text="Pair Plus (optional)" styleClass="field-caption"/>
+                    <TextField fx:id="pairPlusField" promptText="Enter amount" prefWidth="130"/>
+                </VBox>
+            </VBox>
+        </left>
+        <center>
+            <VBox spacing="10" alignment="CENTER">
+                <HBox fx:id="playerCards" spacing="12" alignment="CENTER"/>
+                <HBox spacing="14" alignment="CENTER">
+                    <Button fx:id="betButton" text="Deal" onAction="#handleBet" styleClass="pill-button, action-button, primary-button"/>
+                    <Label fx:id="wagersLabel" text="None yet" styleClass="small-text"/>
+                </HBox>
+            </VBox>
+        </center>
+        <right>
+            <VBox spacing="14" alignment="CENTER_LEFT" prefWidth="280" minWidth="280">
+                <padding><Insets left="20"/></padding>
+                <HBox spacing="8" alignment="CENTER_LEFT">
+                    <Button fx:id="playButton" text="Play" onAction="#handlePlay" styleClass="pill-button" prefWidth="110"/>
+                    <Label fx:id="playTag" text="&#x25C0; Best Play" styleClass="best-tag" visible="false" managed="false"/>
+                </HBox>
+                <HBox spacing="8" alignment="CENTER_LEFT">
+                    <Button fx:id="foldButton" text="Fold" onAction="#handleFold" styleClass="pill-button" prefWidth="110"/>
+                    <Label fx:id="foldTag" text="&#x25C0; Best Play" styleClass="best-tag" visible="false" managed="false"/>
+                </HBox>
+            </VBox>
+        </right>
+    </BorderPane>
+
+    <Label fx:id="feedbackLabel" styleClass="status-bar" wrapText="true" maxWidth="Infinity"/>
 </VBox>

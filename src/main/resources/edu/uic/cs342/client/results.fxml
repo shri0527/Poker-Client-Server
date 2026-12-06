@@ -1,14 +1,70 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
-<VBox xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="edu.uic.cs342.client.ClientController"
-      alignment="CENTER" spacing="16" styleClass="screen">
-  <Label text="Round Results" styleClass="title"/>
-  <Label text="Player hand, dealer hand, outcome, payouts, and winnings appear here."/>
-  <HBox spacing="12">
-    <Button text="New Round" onAction="#handleNewRound"/>
-    <Button text="Return to Game" onAction="#showGameScreen"/>
-  </HBox>
-  <Button text="Connection Screen" onAction="#showConnectionScreen"/>
+<?import edu.uic.cs342.client.PhaseTracker?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="edu.uic.cs342.client.ResultsController"
+      styleClass="panel" spacing="8">
+    <padding><Insets top="14" right="18" bottom="14" left="18"/></padding>
+
+    <PhaseTracker fx:id="tracker"/>
+
+    <BorderPane>
+        <left><Region prefWidth="200" minWidth="200"/></left>
+        <center>
+            <VBox alignment="CENTER" spacing="6">
+                <HBox fx:id="dealerCards" alignment="CENTER" spacing="14"/>
+                <Label fx:id="dealerTitle" styleClass="section-title" wrapText="true"/>
+            </VBox>
+        </center>
+        <right>
+            <VBox alignment="CENTER" spacing="10" prefWidth="200" minWidth="200">
+                <Button fx:id="newRoundButton" text="Play Again" onAction="#handleNewRound"
+                        styleClass="pill-button, action-button, primary-button"/>
+                <Button fx:id="leaveButton" text="Disconnect" onAction="#handleLeave" styleClass="pill-button"/>
+            </VBox>
+        </right>
+    </BorderPane>
+
+    <Separator/>
+
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Label fx:id="playerLabel" text="Player" styleClass="player-name"/>
+        <Label fx:id="outcomeLabel" styleClass="badge"/>
+        <Label fx:id="playerHandLabel" styleClass="hand-type, hand-chip"/>
+    </HBox>
+
+    <!-- Cards on the left, bet and earnings boxes on the right, the whole row centered. -->
+    <HBox spacing="90" alignment="CENTER" VBox.vgrow="ALWAYS">
+        <HBox fx:id="playerCards" spacing="12" alignment="CENTER"/>
+        <VBox spacing="14" alignment="CENTER_LEFT">
+            <VBox styleClass="bet-box" spacing="4">
+                <padding><Insets top="10" right="16" bottom="10" left="16"/></padding>
+                <GridPane hgap="24" vgap="6">
+                    <Label text="Ante" styleClass="field-caption" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <Label fx:id="anteResult" styleClass="result-value, value-pill" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    <Label text="Play" styleClass="field-caption" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <Label fx:id="playResult" styleClass="result-value, value-pill" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                    <Label text="Pair Plus" styleClass="field-caption" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <Label fx:id="pairPlusResult" styleClass="result-value, value-pill" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                    <Label text="This round" styleClass="field-caption" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <Label fx:id="netLabel" styleClass="result-value, result-strong, value-pill" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                </GridPane>
+            </VBox>
+            <VBox styleClass="bet-box" spacing="4" alignment="CENTER_LEFT" maxWidth="-Infinity">
+                <padding><Insets top="10" right="16" bottom="10" left="16"/></padding>
+                <Label text="Earnings" styleClass="field-caption"/>
+                <Label fx:id="winningsLabel" text="0" styleClass="result-strong, value-pill"/>
+            </VBox>
+        </VBox>
+    </HBox>
+
+    <Label fx:id="summaryLabel" styleClass="status-bar" wrapText="true" maxWidth="Infinity"/>
 </VBox>

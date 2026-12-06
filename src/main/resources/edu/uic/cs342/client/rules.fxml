@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" id="rulesPage"
+            styleClass="screen">
+    
+
+
+    <center>
+        <VBox styleClass="panel" spacing="8">
+            <padding><Insets top="22" right="30" bottom="22" left="30"/></padding>
+            <Label text="Rules" styleClass="screen-title" maxWidth="Infinity" alignment="CENTER"/>
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS" styleClass="rules-scroll">
+                <VBox spacing="8" styleClass="rules-content">
+                    <padding><Insets top="6" right="14" bottom="6" left="6"/></padding>
+
+                    <Label text="The goal" styleClass="rules-heading"/>
+                    <Label styleClass="rules-text" wrapText="true"
+                           text="You play on your own against the dealer. Beat the dealer's three-card hand to win your Ante and Play wagers."/>
+
+                    <Label text="Betting" styleClass="rules-heading"/>
+                    <Label styleClass="rules-text" wrapText="true"
+                           text="You place an Ante of $5 to $25. A Pair Plus wager of $5 to $25 is optional; leave it blank for none. After you see your cards, choose Play, which adds a Play wager equal to your Ante, or Fold, which forfeits your Ante and Pair Plus."/>
+
+                    <Label text="The dealer must qualify" styleClass="rules-heading"/>
+                    <Label styleClass="rules-text" wrapText="true"
+                           text="The dealer needs at least Queen-high. If the dealer does not qualify, your Play wager is returned and your Ante carries over to the next round. If the dealer qualifies, the higher hand wins: Ante and Play both pay 1 to 1. A tie returns your wagers."/>
+
+                    <Label text="Hand rankings, best to worst" styleClass="rules-heading"/>
+                    <Label styleClass="rules-text" wrapText="true"
+                           text="1. Straight Flush   2. Three of a Kind   3. Straight   4. Flush   5. Pair   6. High Card"/>
+                    <Label styleClass="rules-text" wrapText="true"
+                           text="Ace can be high (Q-K-A, the best straight) or low (A-2-3, the lowest straight). Suits never break ties."/>
+
+                    <Label text="Pair Plus payouts" styleClass="rules-heading"/>
+                    <Label styleClass="rules-text" wrapText="true"
+                           text="Pair Plus is paid on your hand alone, whether or not you beat the dealer. A folded hand loses it."/>
+                    <GridPane hgap="40" vgap="4" maxWidth="360">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="180"/>
+                            <ColumnConstraints minWidth="100"/>
+                        </columnConstraints>
+                        <Label text="Hand" styleClass="rules-table-head" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <Label text="Pays" styleClass="rules-table-head" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                        <Label text="Straight Flush" styleClass="rules-text" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <Label text="40 to 1" styleClass="rules-text" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                        <Label text="Three of a Kind" styleClass="rules-text" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <Label text="30 to 1" styleClass="rules-text" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                        <Label text="Straight" styleClass="rules-text" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                        <Label text="6 to 1" styleClass="rules-text" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                        <Label text="Flush" styleClass="rules-text" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                        <Label text="3 to 1" styleClass="rules-text" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                        <Label text="Pair" styleClass="rules-text" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                        <Label text="1 to 1" styleClass="rules-text" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                    </GridPane>
+                </VBox>
+            </ScrollPane>
+        </VBox>
+    </center>
+</BorderPane>
